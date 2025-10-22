@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumiina | Access</title>
+  <link rel="icon" href="logo.ico" type="image/x-icon">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cascadia Code', monospace; }
+    body { background: #28187D; display: flex; justify-content: center; align-items: center; height: 100vh; color: #fff; }
+    .login-container { background: #0F0F0F; padding: 40px 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.5); width: 350px; position: relative; }
+    .logo-container { text-align: center; margin-bottom: 20px; }
+    .logo-container img { width: 100px; }
+    h2 { text-align: center; color: #00b0ff; margin-bottom: 5px; }
+    h4 { text-align: center; color: #aaa; margin-bottom: 20px; font-weight: normal; }
+    .input-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+    .input-group label { margin-bottom: 5px; font-size: 0.9rem; }
+    .input-group input { padding: 10px; border-radius: 6px; border: 1px solid #555; background: #191369; color: #fff; font-size: 1rem; }
+    .btn { width: 100%; padding: 12px; background: #342AD4; border: none; border-radius: 6px; color: #fff; font-size: 1rem; cursor: pointer; transition: background 0.3s; }
+    .btn:hover { background: #5C54E8; }
+
+    .feedback {
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 15px;
+      border-radius: 8px;
+      display: none;
+      font-weight: bold;
+      min-width: 250px;
+      text-align: center;
+      z-index: 10;
+    }
+    .feedback.success { background: #00c853; color: #fff; }
+    .feedback.error { background: #d50000; color: #fff; }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="feedback" id="feedback"></div>
+
+  <div class="logo-container">
+    <img src="logo.png" alt="Portal Logo" class="logo" />
+  </div>
+  <h4>Lumiina | Students Access Page</h4>
+  <form id="login-form">
+    <div class="input-group">
+      <label for="user-id">LUID</label>
+      <input type="text" id="user-id" placeholder="Your Lumiina UID" pattern="[0-9]{8,15}" required />
+    </div>
+    <div class="input-group">
+      <label for="password">Passcode</label>
+      <input type="password" id="password" placeholder="Your Password" required />
+    </div>
+    <button type="submit" class="btn">Access</button>
+  </form>
+</div>
+
+<footer style="
+  width: 100%;
+  text-align: center;
+  padding: 15px 0;
+  background: #171717;
+  color: #5926FF;
+ font-family:'Cascadia Code', monospace;
+  font-size: 0.9rem;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.3);
+">
+  Developed By P1x3LZ (Muhammad Mahmoud Abdo)
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyAxxSmj6T1KjC6X-DNN8dZ89VO4NaZm0yQ",
+    authDomain: "lumina-7aec9.firebaseapp.com",
+    projectId: "lumina-7aec9",
+    storageBucket: "lumina-7aec9.appspot.com",
+    messagingSenderId: "569700964033",
+    appId: "1:569700964033:web:ca5778d308921233d3e640",
+  };
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  auth.onAuthStateChanged((user) => {
+    if (user) {
+      window.location.href = "library.html";
+    }
+  });
+
+  const feedback = document.getElementById("feedback");
+
+  document.getElementById("login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const userId = document.getElementById("user-id").value.trim();
+    const password = document.getElementById("password").value;
+    const email = userId + "@lumiina.com";
+
+    auth.signInWithEmailAndPassword(email, password)
+      .then((userCredential) => {
+        feedback.textContent = "✅ Login successful";
+        feedback.className = "feedback success";
+        feedback.style.display = "block";
+
+        setTimeout(() => {
+          window.location.href = "library.html";
+        }, 2000);
+      })
+      .catch((error) => {
+        feedback.textContent = "❌ Invalid Credentials";
+        feedback.className = "feedback error";
+        feedback.style.display = "block";
+
+        setTimeout(() => {
+          feedback.style.display = "none";
+        }, 3000);
+      });
+  });
+</script>
+
+
+</body>
+</html>
