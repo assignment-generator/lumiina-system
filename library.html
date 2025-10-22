@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lumiina Portal - Database</title>
- <link rel="icon" href="logo.ico" type="image/x-icon">
-  
+<link rel="icon" href="logo.ico" type="image/x-icon">
+
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cascadia+Code:wght@400;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -15,75 +15,75 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
 <style>
-  * { box-sizing: border-box; margin:0; padding:0; font-family:'Cascadia Code', monospace; }
-  body { background:#171717; color:#fff; display:flex; height:100vh; overflow:hidden; }
+* { box-sizing: border-box; margin:0; padding:0; font-family:'Cascadia Code', monospace; }
+body { background:#171717; color:#fff; display:flex; height:100vh; overflow:hidden; }
 
-  .sidebar { position:fixed; top:0; left:-250px; width:250px; height:100%; background:#28187D; transition:left 0.4s ease; box-shadow:4px 0 15px rgba(0,0,0,0.3); display:flex; flex-direction:column; z-index:10; }
-  .sidebar.open { left:0; }
-  .sidebar header { font-size:1.4rem; color:#A082FF; padding:20px; border-bottom:2px solid #A082FF; text-align:center; }
-  .sidebar ul { list-style:none; padding:15px; flex-grow:1; }
-  .sidebar ul li { margin:15px 0; }
-  .sidebar ul li button { width:100%; background:none; border:none; color:#fff; text-align:left; font-size:1rem; padding:10px; display:flex; align-items:center; gap:10px; cursor:pointer; border-radius:8px; transition:background 0.3s; }
-  .sidebar ul li button:hover { background: rgba(188,158,255,0.2); }
+.sidebar { position:fixed; top:0; left:-250px; width:250px; height:100%; background:#28187D; transition:left 0.4s ease; box-shadow:4px 0 15px rgba(0,0,0,0.3); display:flex; flex-direction:column; z-index:10; }
+.sidebar.open { left:0; }
+.sidebar header { font-size:1.4rem; color:#A082FF; padding:20px; border-bottom:2px solid #A082FF; text-align:center; }
+.sidebar ul { list-style:none; padding:15px; flex-grow:1; }
+.sidebar ul li { margin:15px 0; }
+.sidebar ul li button { width:100%; background:none; border:none; color:#fff; text-align:left; font-size:1rem; padding:10px; display:flex; align-items:center; gap:10px; cursor:pointer; border-radius:8px; transition:background 0.3s; }
+.sidebar ul li button:hover { background: rgba(188,158,255,0.2); }
 
-  #logoutBtn { width:100%; background:none; border:none; color:#ff6b6b; text-align:left; font-size:1rem; padding:10px; display:flex; align-items:center; gap:10px; cursor:pointer; border-radius:8px; transition: background 0.3s; }
-  #logoutBtn:hover { background: rgba(255,107,107,0.2); }
+#logoutBtn { width:100%; background:none; border:none; color:#ff6b6b; text-align:left; font-size:1rem; padding:10px; display:flex; align-items:center; gap:10px; cursor:pointer; border-radius:8px; transition: background 0.3s; }
+#logoutBtn:hover { background: rgba(255,107,107,0.2); }
 
-  .close-btn { align-self:flex-end; background:none; border:none; color:#fff; font-size:1.5rem; padding:15px; cursor:pointer; transition: transform 0.3s; }
-  .close-btn:hover { transform: rotate(90deg); }
+.close-btn { align-self:flex-end; background:none; border:none; color:#fff; font-size:1.5rem; padding:15px; cursor:pointer; transition: transform 0.3s; }
+.close-btn:hover { transform: rotate(90deg); }
 
-  main { flex:1; margin-left:0; padding:40px; width:100%; transition:margin-left 0.4s ease; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; overflow-y:auto; }
-  .sidebar.open ~ main { margin-left:250px; }
+main { flex:1; margin-left:0; padding:40px; width:100%; transition:margin-left 0.4s ease; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; overflow-y:auto; }
+.sidebar.open ~ main { margin-left:250px; }
 
-  .menu-btn { position:fixed; top:20px; left:20px; background:#A082FF; border:none; color:#fff; padding:10px 15px; border-radius:8px; cursor:pointer; font-size:1.1rem; z-index:11; transition: transform 0.3s; }
-  .menu-btn:hover { transform: scale(1.05); }
-  .hidden { display:none; }
+.menu-btn { position:fixed; top:20px; left:20px; background:#A082FF; border:none; color:#fff; padding:10px 15px; border-radius:8px; cursor:pointer; font-size:1.1rem; z-index:11; transition: transform 0.3s; }
+.menu-btn:hover { transform: scale(1.05); }
+.hidden { display:none; }
 
-  h1 { font-size:2rem; margin-bottom:20px; color:#5926FF; }
-  .materials { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; animation:fadeIn 0.4s ease; }
-  .lecture-btn { background:#A082FF; border:none; color:#fff; padding:15px 20px; border-radius:10px; cursor:pointer; font-size:1rem; display:flex; align-items:center; gap:10px; position:relative; transition: transform 0.3s, background 0.3s; }
-  .lecture-btn:hover { transform: translateY(-5px); background:#6536FF; }
+h1 { font-size:2rem; margin-bottom:20px; color:#5926FF; }
+.materials { display:flex; flex-wrap:wrap; gap:15px; justify-content:center; animation:fadeIn 0.4s ease; }
+.lecture-btn { background:#A082FF; border:none; color:#fff; padding:15px 20px; border-radius:10px; cursor:pointer; font-size:1rem; display:flex; align-items:center; gap:10px; position:relative; transition: transform 0.3s, background 0.3s; }
+.lecture-btn:hover { transform: translateY(-5px); background:#6536FF; }
 
-  .new-badge {
-    position: absolute;
-    top: -10px;
-    right: -10px;
-    background: linear-gradient(45deg, #4726A3, #672091);
-    color: #fff;
-    font-size: 0.7rem;
-    font-weight: bold;
-    padding: 3px 7px;
-    border-radius: 10%;
-    box-shadow: 0 0 5px rgba(0,0,0,0.6);
-    animation: pulse 1.2s infinite;
-  }
+.new-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: linear-gradient(45deg, #4726A3, #672091);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 3px 7px;
+  border-radius: 10%;
+  box-shadow: 0 0 5px rgba(0,0,0,0.6);
+  animation: pulse 1.2s infinite;
+}
 
-  @keyframes pulse {
-    0% { transform: scale(1); box-shadow: 0 0 5px rgba(0,0,0,0.6); }
-    50% { transform: scale(1.2); box-shadow: 0 0 12px rgba(203, 145, 237,0.8); }
-    100% { transform: scale(1); box-shadow: 0 0 5px rgba(0,0,0,0.6); }
-  }
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 5px rgba(0,0,0,0.6); }
+  50% { transform: scale(1.2); box-shadow: 0 0 12px rgba(203, 145, 237,0.8); }
+  100% { transform: scale(1); box-shadow: 0 0 5px rgba(0,0,0,0.6); }
+}
 
-  .notification {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    background: #ff4d4d;
-    color: #fff;
-    padding: 15px 20px;
-    border-radius: 10px;
-    font-weight: bold;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-    z-index: 9999;
-    min-width: 250px;
-    opacity: 0;
-    transition: all 0.4s ease;
-  }
-  .notification.show { opacity: 1; }
-  .notification.success { background: #00c853; }
-  .notification.error { background: #d50000; }
-  .notification.confirm { background: #ffab00; color: #000; cursor: pointer; }
-  .hidden { display: none; }
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #ff4d4d;
+  color: #fff;
+  padding: 15px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  z-index: 9999;
+  min-width: 250px;
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+.notification.show { opacity: 1; }
+.notification.success { background: #00c853; }
+.notification.error { background: #d50000; }
+.notification.confirm { background: #ffab00; color: #000; cursor: pointer; }
+.hidden { display: none; }
 
 #user-header-small {
   width: 100%;
@@ -99,12 +99,35 @@
   left: 0;
   z-index: 5;
 }
-main {
-  padding-top: 60px; 
+main { padding-top: 60px; }
+
+.pagination-btn {
+  background:#A082FF;
+  color:#fff;
+  border:none;
+  padding:8px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.pagination-btn:hover { background:#6536FF; transform:scale(1.05); }
+.pagination-btn:disabled { background:rgba(160,130,255,0.3); cursor:not-allowed; }
+
+footer {
+  width: 100%;
+  text-align: center;
+  padding: 15px 0;
+  background: #171717;
+  color: #5926FF;
+  font-family:'Cascadia Code', monospace;
+  font-size: 0.9rem;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.3);
 }
 
-
-  @keyframes fadeIn { from { opacity:0; transform:translateY(20px);} to { opacity:1; transform:translateY(0);} }
+@keyframes fadeIn { from { opacity:0; transform:translateY(20px);} to { opacity:1; transform:translateY(0);} }
 </style>
 </head>
 <body>
@@ -133,20 +156,8 @@ main {
   <p>اضغط على ال3 خطوط عشان تقدر تشوف المواد</p>
 </main>
 
-<footer style="
-  width: 100%;
-  text-align: center;
-  padding: 15px 0;
-  background: #171717;
-  color: #5926FF;
- font-family:'Cascadia Code', monospace;
-  font-size: 0.9rem;
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  box-shadow: 0 -2px 8px rgba(0,0,0,0.3);
-">
-  Developed By P1x3LZ (Muhammad Mahmoud Abdo)
+<footer>
+  Developed By P1x3LZ ( Muhammad Mahmoud Abdo Soliman ), 2025
 </footer>
 
 <script>
@@ -184,10 +195,7 @@ function showNotification(message, type="success", callback=null){
       if(callback) callback();
     }
   } else {
-    setTimeout(()=>{
-      notification.style.opacity = 0;
-      setTimeout(()=>notification.style.display="none",400);
-    },2500);
+    setTimeout(()=>{ notification.style.opacity = 0; setTimeout(()=>notification.style.display="none",400); },2500);
   }
 }
 
@@ -214,7 +222,6 @@ auth.onAuthStateChanged(async (user) => {
   } catch(e){ console.error(e); document.getElementById("user-header-small").textContent = "Welcome"; }
 });
 
-
 document.getElementById("logoutBtn").addEventListener("click", ()=>{
   showNotification("اضغط هنا لتاكيد طلب تسجيل الخروج", "confirm", ()=>{
     auth.signOut().then(()=>{
@@ -227,20 +234,54 @@ document.getElementById("logoutBtn").addEventListener("click", ()=>{
 });
 
 async function showMaterials(subject){
-  mainContent.innerHTML = `<h1>${subject.replace(/([A-Z])/g," $1").trim()}</h1><div class="materials" id="materials-container">Loading lectures...</div>`;
+  const lecturesPerPage = 5; 
+  let currentPage = 1;
+
+  mainContent.innerHTML = `
+    <h1>${subject.replace(/([A-Z])/g," $1").trim()}</h1>
+    <div class="materials" id="materials-container">Loading lectures...</div>
+    <div id="pagination" style="margin-top:20px; display:flex; gap:10px; justify-content:center;">
+      <button id="prev-btn" class="pagination-btn" disabled>Previous</button>
+      <span id="page-info" style="color:#fff; align-self:center;"></span>
+      <button id="next-btn" class="pagination-btn" disabled>Next</button>
+    </div>
+  `;
   const container = document.getElementById('materials-container');
+  const prevBtn = document.getElementById('prev-btn');
+  const nextBtn = document.getElementById('next-btn');
+  const pageInfo = document.getElementById('page-info');
+
+  let lectures = [];
   try {
     const snapshot = await db.collection(subject).orderBy("uploadedAt","desc").get();
-    container.innerHTML = "";
     if(snapshot.empty){ container.innerHTML = "<p>لا توجد محاضرات</p>"; return; }
-    snapshot.docs.forEach((doc,index)=>{
-      const data = doc.data();
-      const btn = document.createElement("button");
-      btn.className = "lecture-btn";
-      btn.innerHTML = `${index===0?'<span class="new-badge">اخر محاضرة</span>':''} <i class="fas fa-file-pdf"></i> ${data.title}`;
-      btn.onclick = ()=>window.open(data.url,"_blank");
-      container.appendChild(btn);
-    });
+    lectures = snapshot.docs.map(doc => doc.data());
+
+    function renderPage(page){
+      container.innerHTML = "";
+      const start = (page-1) * lecturesPerPage;
+      const end = start + lecturesPerPage;
+      const pageLectures = lectures.slice(start,end);
+
+      pageLectures.forEach((data,index)=>{
+        const btn = document.createElement("button");
+        btn.className = "lecture-btn";
+        const isLatest = start + index === 0;
+        btn.innerHTML = `${isLatest ? '<span class="new-badge">اخر محاضرة</span>' : ''} <i class="fas fa-file-pdf"></i> ${data.title}`;
+        btn.onclick = ()=>window.open(data.url,"_blank");
+        container.appendChild(btn);
+      });
+
+      prevBtn.disabled = page === 1;
+      nextBtn.disabled = end >= lectures.length;
+      pageInfo.textContent = `Page ${page} of ${Math.ceil(lectures.length / lecturesPerPage)}`;
+    }
+
+    prevBtn.onclick = ()=>{ if(currentPage>1){ currentPage--; renderPage(currentPage); } };
+    nextBtn.onclick = ()=>{ if(currentPage*lecturesPerPage < lectures.length){ currentPage++; renderPage(currentPage); } };
+
+    renderPage(currentPage);
+
   } catch(err){
     console.error(err);
     container.innerHTML = "<p>حدث خطأ أثناء تحميل المحاضرات</p>";
